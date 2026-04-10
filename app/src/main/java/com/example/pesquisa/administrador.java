@@ -21,6 +21,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class administrador extends AppCompatActivity {
 
     Votos votos = new Votos(votoBranco, votoNS, votoNulo, votoGret, votoCelso, votoMaicon, votoErick, votoInes);
@@ -35,6 +37,8 @@ public class administrador extends AppCompatActivity {
                     Votos.votoNS;
 
 
+    TextView txtResultado;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,6 +49,18 @@ public class administrador extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        txtResultado = findViewById(R.id.txtResultado);
+
+        String resultado = "";
+
+        for (Entrevistado e : BancoDados.listaEntrevistados) {
+            resultado += "Nome: " + e.nome + "\n";
+            resultado += "Telefone: " + e.telefone + "\n";
+            resultado += "Problemas: " + e.problemas.toString() + "\n\n";
+        }
+
+        txtResultado.setText(resultado);
 
         TextView txtPEnt = findViewById(R.id.txtPEnt);
         txtPEnt.setText(String.valueOf(total));

@@ -13,6 +13,8 @@ import androidx.core.view.WindowInsetsCompat;
 import android.widget.CheckBox;
 import android.widget.Toast;
 
+import java.util.ArrayList;
+
 public class problemas extends AppCompatActivity {
 
     ProblemaCidade problemaCidade = new ProblemaCidade();
@@ -76,18 +78,22 @@ public class problemas extends AppCompatActivity {
             @Override
             public void onClick(View view) {
 
-                if (chekBoxEdu.isChecked()) ProblemaCidade.educacao++;
-                if (chekBoxInfra.isChecked()) ProblemaCidade.infra++;
-                if (chekBoxMobi.isChecked()) ProblemaCidade.mobilidade++;
-                if (chekBoxSau.isChecked()) ProblemaCidade.saude++;
-                if (chekBoxSeg.isChecked()) ProblemaCidade.seguranca++;
-                if (chekBoxEsgoto.isChecked()) ProblemaCidade.esgoto++;
-                if (chekBoxMoradia.isChecked()) ProblemaCidade.moradia++;
-                if (chekBoxDesemprego.isChecked()) ProblemaCidade.desemprego++;
+                ArrayList<String> problemasSelecionados = new ArrayList<>();
+
+                if (chekBoxEdu.isChecked()) problemasSelecionados.add("Educação");
+                if (chekBoxInfra.isChecked()) problemasSelecionados.add("Infraestrutura");
+                if (chekBoxMobi.isChecked()) problemasSelecionados.add("Mobilidade");
+                if (chekBoxSau.isChecked()) problemasSelecionados.add("Saúde");
+                if (chekBoxSeg.isChecked()) problemasSelecionados.add("Segurança");
+                if (chekBoxEsgoto.isChecked()) problemasSelecionados.add("Esgoto");
+                if (chekBoxMoradia.isChecked()) problemasSelecionados.add("Moradia");
+                if (chekBoxDesemprego.isChecked()) problemasSelecionados.add("Desemprego");
 
                 Intent i = new Intent(problemas.this, dadosEntrevistado.class);
+                i.putStringArrayListExtra("problemas", problemasSelecionados);
                 startActivity(i);
                 finish();
+
             }
         });
 

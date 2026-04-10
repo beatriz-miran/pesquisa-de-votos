@@ -11,5 +11,9 @@ public class Entrevistado {
             this.telefone = telefone;
             this.problemas = problemas;
         }
+
+    public Entrevistado() {
+
     }
+}
 
